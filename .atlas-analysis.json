@@ -1,0 +1,154 @@
+{
+  "projectType": "api-service",
+  "projectName": "HashiCorp Web Unified Docs",
+  "projectDescription": "A unified documentation repository and API that consolidates all HashiCorp product documentation into a single source of truth, serving versioned content to developer.hashicorp.com.",
+  "theme": "linden",
+  "primaryColor": "#242b2c",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": ["introduction", "quickstart", "architecture"]
+          },
+          {
+            "group": "Products",
+            "pages": [
+              "products/overview",
+              "products/boundary",
+              "products/consul",
+              "products/hcp",
+              "products/nomad",
+              "products/packer",
+              "products/sentinel",
+              "products/terraform",
+              "products/vault",
+              "products/vagrant"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Contributing",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "contributing/overview",
+              "contributing/repository-structure",
+              "contributing/local-development"
+            ]
+          },
+          {
+            "group": "Content Workflows",
+            "pages": [
+              "contributing/update-existing-docs",
+              "contributing/upcoming-minor-release",
+              "contributing/upcoming-major-release"
+            ]
+          },
+          {
+            "group": "Writing Content",
+            "pages": [
+              "contributing/content-types",
+              "contributing/create-new-page",
+              "contributing/navigation-sidebars",
+              "contributing/redirects",
+              "contributing/style-guide"
+            ]
+          },
+          {
+            "group": "Versioning",
+            "pages": [
+              "contributing/versioned-docs",
+              "contributing/add-versioned-docs"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "contributing/troubleshooting",
+              "contributing/faq"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/overview",
+              "api/all-docs-paths",
+              "api/content",
+              "api/content-versions",
+              "api/supported-products",
+              "api/assets"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Operations",
+        "groups": [
+          {
+            "group": "Deployment",
+            "pages": [
+              "operations/local-development",
+              "operations/docker-setup",
+              "operations/environment-variables"
+            ]
+          },
+          {
+            "group": "Monitoring",
+            "pages": [
+              "operations/broken-link-monitoring",
+              "operations/pr-previews",
+              "operations/production-monitoring"
+            ]
+          },
+          {
+            "group": "Migration",
+            "pages": [
+              "operations/migration-overview",
+              "operations/migration-scripts",
+              "operations/product-migration"
+            ]
+          },
+          {
+            "group": "Architecture Decisions",
+            "pages": [
+              "operations/adr-overview",
+              "operations/adr-api-parity",
+              "operations/adr-mdx-transforms",
+              "operations/adr-content-directory"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Unified repository for all HashiCorp product documentation (Terraform, Vault, Consul, Nomad, Boundary, etc.)",
+    "Versioned documentation support with semver-based directory structure",
+    "REST API serving content to developer.hashicorp.com (dev-portal)",
+    "MDX content processing with transforms applied at build time",
+    "Algolia search index integration",
+    "Automated broken link monitoring with PR comments and Datadog alerting",
+    "Docker-based local preview environment",
+    "Navigation sidebar driven by JSON configuration files",
+    "Content migration tooling from individual product repositories"
+  ],
+  "publicApiSurface": [
+    "GET /api/all-docs-paths - Returns all available documentation paths, filterable by product slug",
+    "GET /api/content/[productSlug]/[...path] - Serves MDX content for a given product and path",
+    "GET /api/content-versions/[productSlug] - Returns available versions for a product",
+    "GET /api/supported-products - Returns list of products with documentation in the repo",
+    "GET /api/assets/[...path] - Serves static image and media assets"
+  ]
+}
